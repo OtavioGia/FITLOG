@@ -1,0 +1,46 @@
+FITLOG — INSTALAR COMO APP NO ANDROID (grátis, uns 10 minutos)
+===============================================================
+
+Por que precisa disso?
+O Google Apps Script abre o site dentro de uma "moldura" do Google, e o Chrome
+não oferece "Instalar app" nesse caso. Esta pasta é uma página pequena que abre
+o seu site em tela cheia, com ícone próprio e sem barra de endereço.
+
+1) PEGUE O LINK DO SEU APP
+   Apps Script > Implantar > Gerenciar implantações > copie a URL que termina em /exec
+   Em "Quem pode acessar", deixe "Qualquer pessoa" (com login do Google a moldura não funciona).
+   O link é longo e secreto: não compartilhe.
+
+2) COLE NO index.html
+   Abra o index.html num editor de texto e troque
+      COLE_AQUI_O_LINK_DO_APPS_SCRIPT
+   pelo seu link (mantenha as aspas).
+
+3) PUBLIQUE NO GITHUB PAGES
+   a. Crie uma conta grátis em github.com
+   b. Botão "+" > New repository > nome: fitlog > Public > Create repository
+   c. Clique em "uploading an existing file" e arraste TODOS os arquivos desta pasta
+      (index.html, manifest.json, sw.js e os 3 ícones) > Commit changes
+   d. Settings > Pages > Branch: main > / (root) > Save
+   e. Em 1 a 2 minutos o endereço aparece: https://SEU-USUARIO.github.io/fitlog/
+
+4) INSTALE NO CELULAR
+   Abra esse endereço no Chrome do Android > menu ⋮ > "Instalar app"
+   (ou aparece o aviso "Adicionar FitLog à tela inicial").
+   Pronto: ícone na tela, abre em tela cheia.
+
+Observação: quando você atualizar o Apps Script (Nova versão), o app já pega a
+versão nova. Não precisa mexer no GitHub de novo.
+
+NÃO APARECEU "INSTALAR"? (veja nesta ordem)
+--------------------------------------------
+1. Abra o seu endereço com ?diag no final, ex: https://SEU-USUARIO.github.io/fitlog/?diag
+   Espere 3 segundos: aparece uma lista com o que está ✅ e o que está ❌.
+2. Ícones ou manifest com ❌ (erro 404): os arquivos não estão na mesma pasta do index.html.
+   No GitHub, todos precisam aparecer direto na página do repositório, não dentro de uma pasta "fitlog-app".
+3. Tudo ✅ menos "Chrome liberou": use o menu ⋮ > "Adicionar à tela inicial" e escolha "Instalar"
+   (nas versões novas do Chrome o "Instalar app" fica dentro dessa opção).
+   Se só aparecer "Criar atalho", feche o Chrome por completo, abra de novo e espere 30 segundos na página.
+4. Use o Google Chrome. Navegador da Samsung, do Xiaomi ou o que abre dentro do WhatsApp/Instagram não instala.
+5. Já instalou uma vez e removeu? Chrome > ⋮ > Configurações > Configurações do site > Todos os sites >
+   github.io > Limpar e redefinir. Depois abra a página de novo.
