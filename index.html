@@ -17,9 +17,19 @@
       gap: 18px; background: #0d0e10; color: #7a7d86; font: 600 14px system-ui, sans-serif; transition: opacity .3s; z-index: 2; }
     #splash img { width: 96px; height: 96px; border-radius: 22px; }
     #splash.off { opacity: 0; pointer-events: none; }
+    #inst { position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5;
+      display: none; gap: 10px; align-items: center; background: #c8f000; color: #0d0e10; border: 0; border-radius: 30px;
+      padding: 13px 22px; font: 800 15px system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+    #inst.on { display: flex; }
+    #diag { position: fixed; inset: 16px; z-index: 6; background: #16181c; color: #f0f0f0; border: 1px solid #333; border-radius: 16px;
+      padding: 18px; font: 14px/1.6 system-ui, sans-serif; overflow: auto; display: none; }
+    #diag.on { display: block; }
+    #diag b { color: #c8f000; } #diag button { margin-top: 12px; padding: 10px 16px; border-radius: 10px; border: 0; font-weight: 700; }
   </style>
 </head>
 <body>
+  <button id="inst">📲 Instalar app</button>
+  <div id="diag"></div>
   <div id="splash"><img src="icon-192.png" alt=""><span>Carregando treino…</span></div>
   <script>
     /* ▼▼▼ COLE AQUI o link do seu App da Web (Implantar › Gerenciar implantações › URL que termina em /exec) ▼▼▼ */
@@ -32,7 +42,53 @@
     f.onload = function () { setTimeout(function () { document.getElementById('splash').classList.add('off'); }, 400); };
     document.body.appendChild(f);
 
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function (e) { window.__swErro = String(e); });
+
+    /* Botão "Instalar app" (aparece quando o Chrome libera a instalação) */
+    var pedido = null, btn = document.getElementById('inst');
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault(); pedido = e; window.__podeInstalar = true;
+      if (!matchMedia('(display-mode: standalone)').matches) btn.classList.add('on');
+    });
+    btn.onclick = function () {
+      if (!pedido) return;
+      pedido.prompt();
+      pedido.userChoice.then(function () { btn.classList.remove('on'); pedido = null; });
+    };
+    window.addEventListener('appinstalled', function () { btn.classList.remove('on'); });
+    setTimeout(function () { btn.classList.remove('on'); }, 20000);
+
+    /* Diagnóstico: abra o endereço com ?diag no fim (ex: .../fitlog/?diag) */
+    if (/diag/.test(location.search)) setTimeout(function () {
+      var L = [], ok = function (b, t) { L.push((b ? '✅ ' : '❌ ') + t); };
+      var out = function () {
+        var d = document.getElementById('diag');
+        d.innerHTML = '<b>DIAGNÓSTICO DE INSTALAÇÃO</b><br>' + L.join('<br>') +
+          '<br><br>Endereço: ' + location.href + '<br>Navegador: ' + navigator.userAgent +
+          '<br><button onclick="this.parentNode.classList.remove(\'on\')">Fechar</button>';
+        d.classList.add('on');
+      };
+      ok(window.isSecureContext, 'Página em HTTPS');
+      ok(APP_URL.indexOf('/exec') > 0, 'Link do Apps Script colado (termina em /exec)');
+      fetch('manifest.json', { cache: 'no-store' }).then(function (r) { ok(r.ok, 'manifest.json encontrado (' + r.status + ')'); return r.json(); })
+        .then(function (m) {
+          ok(m.name && m.short_name, 'manifest com nome: ' + m.short_name);
+          ok(m.display === 'standalone', 'manifest display: ' + m.display);
+          return Promise.all((m.icons || []).map(function (i) {
+            return fetch(i.src, { cache: 'no-store' }).then(function (r) { ok(r.ok, 'ícone ' + i.src + ' (' + r.status + ')'); })
+              .catch(function () { ok(false, 'ícone ' + i.src + ' não carregou'); });
+          }));
+        })
+        .catch(function (e) { ok(false, 'manifest.json com erro: ' + e); })
+        .then(function () { return navigator.serviceWorker ? navigator.serviceWorker.getRegistration() : null; })
+        .then(function (reg) {
+          ok(!!reg, 'Service worker registrado' + (window.__swErro ? ' (erro: ' + window.__swErro + ')' : ''));
+          ok(!!window.__podeInstalar, 'Chrome liberou a instalação' + (window.__podeInstalar ? '' : ' (se o resto está ✅, use o menu ⋮ › Adicionar à tela inicial › Instalar)'));
+          ok(!matchMedia('(display-mode: standalone)').matches, 'Ainda não está instalado');
+          out();
+        });
+    }, 2500);
   </script>
 </body>
 </html>
+
