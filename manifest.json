@@ -1,31 +1,16 @@
 {
-  "name": "FITLOG",
-  "short_name": "FITLOG",
-  "description": "Seu app de treino",
-  "start_url": "/FITLOG/",
-  "scope": "/FITLOG/",
+  "name": "Treino Otavio",
+  "short_name": "FitLog",
+  "description": "Meu app de treino e medidas",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
   "orientation": "portrait",
+  "background_color": "#0d0e10",
+  "theme_color": "#0d0e10",
   "icons": [
-    {
-      "src": "/FITLOG/icon-512.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/FITLOG/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/FITLOG/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
