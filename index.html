@@ -33,7 +33,7 @@
   <div id="splash"><img src="icon-192.png" alt=""><span>Carregando treino…</span></div>
   <script>
     /* ▼▼▼ COLE AQUI o link do seu App da Web (Implantar › Gerenciar implantações › URL que termina em /exec) ▼▼▼ */
-    var APP_URL = 'https://script.google.com/macros/s/AKfycbwDLvf9kxs7kWoFetrHW09lTcjXFWFD5dJQQE7aHBig-NlSo00hLeyEgBjI7aLCkndgQQ/exec';
+    var APP_URL = 'https://script.google.com/macros/s/AKfycbxHhYBvJD3vbHfu8yHQB92mQXYhwYjwVG1JigHfm1D5mGLjpTFKhGegx5NsBxHgIcUU/exec';
     /* ▲▲▲ */
 
     var f = document.createElement('iframe');
@@ -41,6 +41,16 @@
     f.allow = 'autoplay; screen-wake-lock; clipboard-write';
     f.onload = function () { setTimeout(function () { document.getElementById('splash').classList.add('off'); }, 400); };
     document.body.appendChild(f);
+
+    /* Tela sempre ligada: o app (dentro do iframe do Google) pede e esta página segura a tela acesa */
+    var trava = null, querTela = false;
+    function pedirTela() { if (!querTela || trava || !('wakeLock' in navigator)) return; navigator.wakeLock.request('screen').then(function (l) { trava = l; l.addEventListener('release', function () { trava = null; }); }).catch(function () {}); }
+    window.addEventListener('message', function (e) {
+      var d = e.data; if (!d || d.fitlog !== 'wake') return;
+      querTela = !!d.on;
+      if (querTela) pedirTela(); else if (trava) { trava.release(); trava = null; }
+    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) pedirTela(); });
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function (e) { window.__swErro = String(e); });
 
