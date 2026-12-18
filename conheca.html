@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitLog — treino, personal e academia num app só</title>
+  <meta name="description" content="App de treino com GIFs dos exercícios, cargas e recordes, para alunos, personais e academias. Agenda, check-in, cobrança no cartão recorrente e muito mais.">
+  <meta property="og:title" content="FitLog — treino, personal e academia num app só">
+  <meta property="og:description" content="Treinos com GIFs, evolução, agenda, check-in e cobrança. Grátis para começar.">
+  <meta property="og:image" content="icon-512.png">
+  <meta name="theme-color" content="#0d0e10">
+  <link rel="icon" href="icon-192.png">
+  <style>
+    :root { --a: #c8f000; --bg: #0d0e10; --s: #16181c; --s2: #1e2026; --t: #f0f0f0; --m: #9a9da6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--t); font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    a { color: inherit; }
+    .w { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .logo { font: 900 26px/1 'Arial Narrow', Arial, sans-serif; letter-spacing: -.5px; } .logo span { color: var(--a); }
+    .btn { display: inline-block; background: var(--a); color: #0d0e10; text-decoration: none; font-weight: 800; padding: 14px 26px; border-radius: 30px; text-transform: uppercase; letter-spacing: .5px; font-size: 14px; }
+    .btn.sec { background: transparent; color: var(--t); border: 2px solid #333; }
+    .hero { padding: 60px 0 40px; display: grid; gap: 30px; grid-template-columns: 1.2fr 1fr; align-items: center; }
+    h1 { font: 900 clamp(40px, 7vw, 76px)/0.95 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; margin: 0 0 18px; letter-spacing: -1px; } h1 span { color: var(--a); }
+    .hero p { color: var(--m); font-size: 19px; max-width: 520px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .fone { background: var(--s); border: 1px solid #262930; border-radius: 34px; padding: 22px; aspect-ratio: 9/16; max-width: 300px; margin: auto; display: flex; flex-direction: column; gap: 10px; }
+    .fone .c { background: var(--s2); border-radius: 16px; padding: 14px; } .fone .big { font: 900 42px/1 'Arial Narrow', Arial; color: var(--a); }
+    .fone .bar { height: 8px; border-radius: 4px; background: #2a2d34; overflow: hidden; } .fone .bar i { display: block; height: 100%; background: var(--a); }
+    section { padding: 50px 0; } h2 { font: 900 clamp(28px, 4vw, 42px)/1 'Arial Narrow', Arial; text-transform: uppercase; margin: 0 0 24px; } h2 span { color: var(--a); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; } .tabs button { background: var(--s); color: var(--m); border: 1px solid #2a2d34; padding: 10px 18px; border-radius: 22px; font-weight: 700; cursor: pointer; font-size: 15px; }
+    .tabs button.on { background: var(--a); color: #0d0e10; border-color: var(--a); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .card { background: var(--s); border: 1px solid #22252b; border-radius: 18px; padding: 20px; } .card .e { font-size: 30px; } .card b { display: block; margin: 8px 0 4px; font-size: 17px; } .card p { margin: 0; color: var(--m); font-size: 15px; }
+    .faixa { background: var(--a); color: #0d0e10; border-radius: 24px; padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .faixa h2 { margin: 0; } .faixa .btn { background: #0d0e10; color: var(--a); }
+    .passos { counter-reset: p; } .passos .card { position: relative; padding-left: 64px; } .passos .card::before { counter-increment: p; content: counter(p); position: absolute; left: 18px; top: 18px; width: 32px; height: 32px; border-radius: 50%; background: var(--a); color: #0d0e10; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    footer { color: var(--m); font-size: 14px; padding: 40px 0 60px; border-top: 1px solid #1e2026; margin-top: 30px; }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding-top: 30px; } .fone { max-width: 260px; } }
+  </style>
+</head>
+<body>
+  <div class="w">
+    <header><div class="logo">FIT<span>LOG</span></div><a class="btn sec" href="./">Entrar</a></header>
+    <div class="hero">
+      <div>
+        <h1>Seu treino.<br><span>Sem papel.</span></h1>
+        <p>Treinos com GIF de cada exercício, cargas e recordes automáticos, e tudo o que personais e academias precisam: agenda, check-in, cobrança no cartão recorrente e acompanhamento dos alunos.</p>
+        <div class="cta"><a class="btn" href="./">Começar grátis</a><a class="btn sec" href="#como">Como instalar</a></div>
+      </div>
+      <div class="fone" aria-hidden="true">
+        <div class="c"><div style="color:var(--m);font-size:13px">TREINO A · PEITO E COSTAS</div><div class="big">5/7</div><div class="bar"><i style="width:71%"></i></div></div>
+        <div class="c">🏆 <b>Recorde!</b> Supino 1RM 82 kg <span style="color:var(--a)">(+4)</span></div>
+        <div class="c">⏱ Descanso <b style="font-size:26px;color:var(--a)">0:45</b></div>
+        <div class="c">🔥 <b>6 semanas</b> seguidas</div>
+      </div>
+    </div>
+  </div>
+
+  <section><div class="w">
+    <h2>Feito para <span>todo mundo</span> que treina</h2>
+    <div class="tabs" role="tablist">
+      <button class="on" data-p="aluno" role="tab">Quem treina</button><button data-p="personal" role="tab">Personal</button><button data-p="academia" role="tab">Academia</button><button data-p="casa" role="tab">Em casa / modalidades</button>
+    </div>
+    <div class="grid" id="feat"></div>
+  </div></section>
+
+  <section id="como"><div class="w">
+    <h2>Pronto em <span>1 minuto</span></h2>
+    <div class="grid passos">
+      <div class="card"><b>Abra o link</b><p>No Android, pelo Chrome. No iPhone, pelo Safari.</p></div>
+      <div class="card"><b>Instale</b><p>Toque em "Instalar app" (Android) ou Compartilhar › Adicionar à Tela de Início (iPhone). Fica com ícone, sem loja.</p></div>
+      <div class="card"><b>Crie a conta grátis</b><p>Ou entre com o link de convite do seu personal ou academia e já fica vinculado.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="w">
+    <div class="faixa"><h2>Personal ou academia?<br>Teste grátis.</h2><a class="btn" href="./">Criar conta</a></div>
+  </div></section>
+
+  <div class="w"><footer>
+    © <span id="ano"></span> FitLog · <a href="./">Abrir o app</a> · Seus dados são tratados conforme a LGPD (veja Termos e Privacidade dentro do app).<br>
+    GIFs de exercícios: ExerciseDB. Pagamentos processados pelo Mercado Pago.
+  </footer></div>
+
+  <script>
+    var F = {
+      aluno: [['🎞️', 'GIF de cada exercício', 'Mais de 1.500 exercícios com nome em português e o músculo trabalhado.'], ['📈', 'Cargas e recordes', 'O app sugere a carga da próxima série e comemora cada recorde.'], ['⏱️', 'Descanso e cadência', 'Cronômetro automático, metrônomo de cadência e guia por voz.'],
+        ['🔄', 'Academia cheia?', '"Máquina ocupada" sugere outro exercício do mesmo músculo, sem disputar aparelho.'], ['🧍', 'Mapa do corpo', 'Medidas, proporções e evolução com fotos lado a lado.'], ['🤖', 'Coach com IA', 'Tire dúvidas, ajuste a semana e encurte o treino quando tiver pouco tempo.'], ['👥', 'Amigos e desafios', 'Sequência de semanas, níveis, ranking do mês e parabéns dos amigos.'], ['📶', 'Funciona offline', 'Treinou sem sinal? Sobe sozinho quando a internet voltar.']],
+      personal: [['👥', 'Alunos num lugar só', 'Treinos, avaliações, anamnese, notas privadas e chat.'], ['💳', 'Cartão recorrente', 'Cobre a mensalidade pelo Mercado Pago, na sua conta. Pix e dinheiro também.'], ['📅', 'Agenda', 'Sessões, confirmação de presença e aviso de cancelamento.'],
+        ['🎥', 'Vídeo da execução', 'O aluno grava, você corrige pelo app.'], ['📋', 'Avaliações', 'Testes físicos, postural com fotos e comparação antes × agora.'], ['📆', 'Periodização', 'Fases do macrociclo que aparecem para o aluno no treino.'], ['🔗', 'Link de convite', 'O aluno cria a conta já vinculado a você.'], ['🪧', 'Vitrine', 'Alunos da sua cidade encontram você no app.']],
+      academia: [['📲', 'Check-in por QR', 'Lotação em tempo real e horários de pico para o aluno escolher.'], ['🗓️', 'Aulas e reservas', 'Grade, vagas por aparelho, lista de espera e reposição.'], ['💰', 'Financeiro', 'Planos por modalidade, cartão recorrente, inadimplência e comissões.'],
+        ['🎯', 'Leads e página pública', 'Aula experimental, CRM e página com depoimentos.'], ['📺', 'Modo TV', 'Aulas do dia, ranking e aniversariantes na recepção.'], ['🛒', 'Lojinha', 'Garrafa, suplemento e camiseta com pedido pelo app.'], ['🎨', 'Sua marca', 'Logo, cor e nome da academia no app dos alunos.'], ['📊', 'Indicadores', 'Ativos, novos, cancelados e retenção mês a mês.']],
+      casa: [['🏠', 'Programas prontos', 'Iniciante, calistenia, glúteo, emagrecer e 30 dias de abdômen.'], ['⚡', 'Treino rápido', '15, 20 ou 30 minutos com o que você tem em casa.'], ['🔥', 'Cross', 'WOD do dia, timers AMRAP/EMOM/Tabata e benchmarks.'],
+        ['🧘', 'Pilates e yoga', 'Biblioteca de Pilates, níveis e sequências guiadas.'], ['🏊', 'Natação', 'Treino em metros com cronômetro de voltas.'], ['🏃', 'Corrida', 'Planilhas de 5 km a meia maratona, pace e zonas cardíacas.']]
+    };
+    var mostra = function (k) { document.getElementById('feat').innerHTML = F[k].map(function (x) { return '<div class="card"><div class="e">' + x[0] + '</div><b>' + x[1] + '</b><p>' + x[2] + '</p></div>'; }).join(''); document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.p === k); b.setAttribute('aria-selected', b.dataset.p === k); }); };
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.onclick = function () { mostra(b.dataset.p); }; });
+    mostra('aluno'); document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
