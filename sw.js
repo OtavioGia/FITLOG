@@ -1,5 +1,5 @@
 // Service worker mínimo: guarda a "casca" do app (o treino em si vem do Google ao vivo)
-var CACHE = 'fitlog-v6';
+var CACHE = 'fitlog-v8';
 var CASCA = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CASCA); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
