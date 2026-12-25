@@ -30,7 +30,7 @@ o seu site em tela cheia, com ícone próprio e sem barra de endereço.
    Pronto: ícone na tela, abre em tela cheia.
 
 Observação: quando você atualizar o Apps Script (Nova versão), o app já pega a
-versão nova. Não precisa mexer no GitHub de novo.
+versão nova. Só mexa no GitHub quando o pacote trouxer arquivos novos desta pasta.
 
 NÃO APARECEU "INSTALAR"? (veja nesta ordem)
 --------------------------------------------
@@ -44,3 +44,9 @@ NÃO APARECEU "INSTALAR"? (veja nesta ordem)
 4. Use o Google Chrome. Navegador da Samsung, do Xiaomi ou o que abre dentro do WhatsApp/Instagram não instala.
 5. Já instalou uma vez e removeu? Chrome > ⋮ > Configurações > Configurações do site > Todos os sites >
    github.io > Limpar e redefinir. Depois abra a página de novo.
+
+
+ATUALIZAÇÃO 17/12/2026 (Onda 5): envie também firebase-messaging-sw.js (notificações push) e conheca.html (página de apresentação, abra seu-site/conheca.html). O index.html novo responde ao app para push, login com Google e links ?ref= de afiliado.
+
+ATUALIZAÇÃO 22/12/2026: envie também manual.html (manual completo, abra seu-site/manual.html) e os novos sw.js e conheca.html.
+O botão "Manual" dentro do app aparece quando Menu > Configurações > app.url tem o endereço desta página.

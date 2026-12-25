@@ -41,10 +41,10 @@
     /* ▲▲▲ */
 
     var f = document.createElement('iframe');
-    /* repassa ?checkin= / ?p= / ?tv= / ?convite= / ?ref= para o app (QR Code da recepção, página pública, modo TV) */
-    var q = location.search.replace(/^\?/, '').split('&').filter(function (kv) { return /^(checkin|p|tv|convite|ref)=/.test(kv); }).join('&');
+    /* repassa ?checkin= / ?p= / ?o= / ?tv= / ?convite= / ?equipe= / ?boletim= / ?ref= para o app (QR Code da recepção, página pública, modo TV) */
+    var q = location.search.replace(/^\?/, '').split('&').filter(function (kv) { return /^(checkin|p|tv|convite|ref|o|t|equipe|boletim|seguir|grupo)=/.test(kv); }).join('&');
     f.src = APP_URL + (q ? (APP_URL.indexOf('?') >= 0 ? '&' : '?') + q : '');
-    f.allow = 'autoplay; screen-wake-lock; clipboard-write';
+    f.allow = 'autoplay; screen-wake-lock; clipboard-write; web-share; microphone; camera';
     f.onload = function () { setTimeout(function () { document.getElementById('splash').classList.add('off'); }, 400); };
     document.body.appendChild(f);
 
@@ -60,7 +60,7 @@
 
     /* ── Pedidos do app (Onda 5): notificações push (Firebase) e login com Google ──
        Só aceita mensagens vindas do app do Google Apps Script. */
-    var VERSAO_APP = 6;
+    var VERSAO_APP = 7;
     function doGoogle(o) { return /(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(String(o).replace(/^https:\/\//, '')); }
     function carregar(src) { return new Promise(function (ok, erro) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { erro('Não consegui carregar ' + src); }; document.head.appendChild(s); }); }
     var FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
@@ -68,6 +68,18 @@
       var d = e.data; if (!d || !d.fl || !doGoogle(e.origin)) return;
       var responde = function (x) { try { e.source.postMessage(x, '*'); } catch (err) {} };
       if (d.fl === 'ola') return responde({ fl: 'olaApp', v: VERSAO_APP });
+      /* imagem do treino: compartilha ou copia daqui, porque a moldura do Google pode bloquear */
+      if (d.fl === 'compartilhar' || d.fl === 'copiar') {
+        var volta = function (erro) { responde({ fl: d.fl + 'Ok', erro: erro || '' }); }, img = d.blob;
+        if (!(img instanceof Blob) || img.type !== 'image/png') return volta('Imagem inválida.');
+        try {
+          if (d.fl === 'copiar') { window.focus(); navigator.clipboard.write([new ClipboardItem({ 'image/png': img })]).then(function () { volta(); }, function (x) { volta(String(x && x.name || x)); }); return; }
+          var arq = new File([img], String(d.nome || 'treino.png').replace(/[^\w.-]/g, ''), { type: 'image/png' });
+          if (!navigator.canShare || !navigator.canShare({ files: [arq] })) return volta('sem suporte');
+          navigator.share({ files: [arq] }).then(function () { volta(); }, function (x) { volta(String(x && x.name || x)); });
+        } catch (x) { volta(String(x && x.name || x)); }
+        return;
+      }
       if (d.fl === 'push') {
         var cfg = d.cfg || {};
         if (!('Notification' in window) || !('serviceWorker' in navigator)) return responde({ fl: 'pushToken', erro: 'Este aparelho não aceita notificações. No iPhone, instale o app na tela de início (iOS 16.4+).' });
